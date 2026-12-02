@@ -3,37 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3rd Sem Study Planner - AI & DS</title>
+<title>Study Planner - AI & DS</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f0f4f8;margin:0;padding:0;color:#222}
-header{background:#1a365d;color:white;padding:25px 15px;text-align:center}
-header h1{margin:0;font-size:26px}
-header p{margin:5px 0;opacity:0.9}
-.container{max-width:1000px;margin:auto;padding:15px}
-.card{background:white;border-radius:12px;padding:18px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
-.small-badge{text-align:center;margin-bottom:15px}
-.small-badge span{background:#dcfce7;color:#166534;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:bold;border:1px solid #86efac}
-h2{color:#1a365d;margin-top:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;margin:0;padding:0;color:#222}
+header{background:linear-gradient(135deg,#1a365d,#2b6cb0);color:white;padding:30px 15px 25px;text-align:center;border-bottom-left-radius:25px;border-bottom-right-radius:25px;box-shadow:0 4px 20px rgba(0,0,0,0.15)}
+header h1{margin:0;font-size:30px;letter-spacing:0.5px}
+header .college{margin:8px 0 2px;font-size:14px;opacity:0.9}
+header .dept{font-size:13px;opacity:0.8;background:rgba(255,255,255,0.15);display:inline-block;padding:6px 14px;border-radius:20px;margin-top:8px}
+.container{max-width:1000px;margin:auto;padding:18px 15px}
+.card{background:white;border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.06);border:1px solid #eef2f7}
+.small-badge{text-align:center;margin-bottom:18px}
+.small-badge span{background:#dcfce7;color:#166534;padding:7px 16px;border-radius:20px;font-size:13px;font-weight:700;border:1px solid #86efac}
+h2{color:#1a365d;margin-top:0;font-size:19px}
 table{width:100%;border-collapse:collapse;font-size:13px;overflow-x:auto;display:block}
-th,td{border:1px solid #ddd;padding:8px;text-align:center;min-width:70px}
+th,td{border:1px solid #e2e8f0;padding:9px;text-align:center;min-width:70px}
 th{background:#1a365d;color:white}
 tr:nth-child(even){background:#f8fafc}
 .lab{background:#fef3c7;font-weight:bold}
 .done{background:#dcfce7;font-weight:bold;color:#166534}
 .small{font-size:13px;color:#555}
-footer{text-align:center;padding:20px;color:#777;font-size:13px}
+.loading{text-align:center;color:#1a365d;font-weight:700;padding:12px;font-size:16px}
+.loading span{color:#2b6cb0}
+footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </style>
 </head>
 <body>
 <header>
-<h1>2nd Year - 3rd Sem Study Planner</h1>
-<p>Sri Manakula Vinayagar Engineering College</p>
-<p>Department of Artificial Intelligence and Data Science | II / III / D | Batch 2025 - 2029</p>
-<p>Odd Semester | June - Oct 2026 - 2027 | Regulation R-2023</p>
+<h1>Study Planner</h1>
+<p class="college">Sri Manakula Vinayagar Engineering College</p>
+<p class="dept">AI & DS &nbsp;|&nbsp; II / III / D &nbsp;|&nbsp; Batch 2025 - 2029</p>
 </header>
 
 <div class="container">
 <div class="small-badge"><span>3rd Sem Completed - You Did It!</span></div>
+
+<div class="card">
+<h2>Class Timetable - 3rd Sem</h2>
+<p class="small">Hour 1: 09:00 - 09:50 | Hour 2: 09:50 - 10:40 | Hour 3: 10:55 - 11:45 | CC: 11:45 - 12:35 | Hour 5: 01:15 - 02:05 | Hour 6: 02:05 - 02:55 | Hour 7: 03:10 - 04:00 | Hour 8: 04:00 - 04:50</p>
+<table>
+<tr><th>Day</th><th>Hour 1</th><th>Hour 2</th><th>Hour 3</th><th>CC</th><th>Hour 5</th><th>Hour 6</th><th>Hour 7</th><th>Hour 8</th></tr>
+<tr><td><b>MON</b></td><td>BML</td><td>P&S</td><td>DAA</td><td>SE&AD</td><td>P&S</td><td>-</td><td colspan="2" class="lab">DAA LAB</td></tr>
+<tr><td><b>TUE</b></td><td>AI&ES</td><td colspan="2" class="lab">GP-I / BML LAB</td><td>DAA</td><td>AI&ES</td><td>BML</td><td>P&S</td></tr>
+<tr><td><b>WED</b></td><td>P&S</td><td>AI&ES</td><td>BML</td><td>BML</td><td colspan="2" class="lab">AI&ES / GP-I LAB</td><td>SE&AD</td></tr>
+<tr><td><b>THU</b></td><td>DAA</td><td>SE&AD</td><td>UHV-II</td><td>P&S</td><td>AI&ES</td><td>P&S</td><td>BML</td><td>UHV-II</td></tr>
+<tr><td><b>FRI</b></td><td>SE&AD</td><td colspan="2" class="lab">BML / AI&ES LAB</td><td>AI&ES</td><td>-</td><td colspan="2" class="lab">EM LAB</td></tr>
+<tr><td><b>SAT</b></td><td>DAA</td><td>CC</td><td>CC-III</td><td>CC-III</td><td>SEC-I</td><td>UHV-II</td><td>SE&AD</td><td>SEC-I</td></tr>
+</table>
+</div>
 
 <div class="card">
 <h2>End Semester Exam Timetable - Completed</h2>
@@ -49,24 +65,10 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 </div>
 
 <div class="card">
-<h2>Next - 4th Sem Coming Soon</h2>
-<p>4th Sem timetable vandha udane inga update pannidalam.</p>
+<div class="loading">4th Sem Loading... <span>...</span></div>
 </div>
 
-<div class="card">
-<h2>Class Timetable - 3rd Sem</h2>
-<p class="small">Hour 1: 09:00 - 09:50 | Hour 2: 09:50 - 10:40 | Hour 3: 10:55 - 11:45 | CC: 11:45 - 12:35 | Hour 5: 01:15 - 02:05 | Hour 6: 02:05 - 02:55 | Hour 7: 03:10 - 04:00 | Hour 8: 04:00 - 04:50</p>
-<table>
-<tr><th>Day</th><th>Hour 1</th><th>Hour 2</th><th>Hour 3</th><th>CC</th><th>Hour 5</th><th>Hour 6</th><th>Hour 7</th><th>Hour 8</th></tr>
-<tr><td><b>MON</b></td><td>BML</td><td>P&S</td><td>DAA</td><td>SE&AD</td><td>P&S</td><td>-</td><td colspan="2" class="lab">DAA LAB</td></tr>
-<tr><td><b>TUE</b></td><td>AI&ES</td><td colspan="2" class="lab">GP-I / BML LAB</td><td>DAA</td><td>AI&ES</td><td>BML</td><td>P&S</td></tr>
-<tr><td><b>WED</b></td><td>P&S</td><td>AI&ES</td><td>BML</td><td>BML</td><td colspan="2" class="lab">AI&ES / GP-I LAB</td><td>SE&AD</td></tr>
-<tr><td><b>THU</b></td><td>DAA</td><td>SE&AD</td><td>UHV-II</td><td>P&S</td><td>AI&ES</td><td>P&S</td><td>BML</td><td>UHV-II</td></tr>
-<tr><td><b>FRI</b></td><td>SE&AD</td><td colspan="2" class="lab">BML / AI&ES LAB</td><td>AI&ES</td><td>-</td><td colspan="2" class="lab">EM LAB</td></tr>
-<tr><td><b>SAT</b></td><td>DAA</td><td>CC</td><td>CC-III</td><td>CC-III</td><td>SEC-I</td><td>UHV-II</td><td>SE&AD</td><td>SEC-I</td></tr>
-</table>
 </div>
-</div>
-<footer>3rd Sem Completed | AI & DS | 2026 - 2027 | Next: 4th Sem</footer>
+<footer>AI & DS | 2026 - 2027 | Next: 4th Sem</footer>
 </body>
 </html>
