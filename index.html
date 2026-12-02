@@ -1,177 +1,72 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Study Planner - Dhanya Shree</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3rd Sem Study Planner - AI & DS</title>
 <style>
-body{
-  font-family: Arial, sans-serif;
-  background: #f0f2f5;
-  margin: 0;
-  padding: 20px;
-  text-align: center;
-}
-.card{
-  background: white;
-  max-width: 620px;
-  margin: 15px auto;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-  text-align: left;
-}
-h1{ color: #1a237e; text-align: center; }
-h2{ color: #283593; border-bottom: 2px solid #e8eaf6; padding-bottom: 8px; }
-.header{ text-align: center; }
-.header p{ color: #555; }
-.countdown{
-  background: #ffebee;
-  color: #c62828;
-  padding: 12px;
-  border-radius: 8px;
-  text-align: center;
-  font-weight: bold;
-}
-button{
-  background: #283593;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-}
-button:hover{ background: #1a237e; }
-input{
-  padding: 10px;
-  width: 58%;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  outline: none;
-  margin: 5px 2px;
-  font-size: 14px;
-}
-input[type="date"]{ width: 32%; }
-table{ width: 100%; border-collapse: collapse; margin-top: 10px; }
-td, th{ padding: 12px; border-bottom: 1px solid #eee; text-align: left; font-size: 14px; }
-th{ background: #e8eaf6; }
-.exam{
-  background: #fff8e1;
-  border-left: 5px solid #ff9800;
-  padding: 12px;
-  margin: 10px 0;
-  border-radius: 6px;
-}
-.exam.urgent{
-  background: #ffebee;
-  border-left-color: #e53935;
-}
-.task{
-  background: #f5f5f5;
-  padding: 11px;
-  margin: 8px 0;
-  border-radius: 6px;
-  display: flex;
-  justify-content: space-between;
-}
-.delete{ cursor: pointer; color: #999; }
-.footer{ color: #666; font-size: 13px; text-align: center; margin-top: 20px; }
+body{font-family:Arial,sans-serif;background:#f0f4f8;margin:0;padding:0;color:#222}
+header{background:#1a365d;color:white;padding:25px 15px;text-align:center}
+header h1{margin:0;font-size:26px}
+header p{margin:5px 0;opacity:0.9}
+.container{max-width:1000px;margin:auto;padding:15px}
+.card{background:white;border-radius:12px;padding:18px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.small-badge{text-align:center;margin-bottom:15px}
+.small-badge span{background:#dcfce7;color:#166534;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:bold;border:1px solid #86efac}
+h2{color:#1a365d;margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:13px;overflow-x:auto;display:block}
+th,td{border:1px solid #ddd;padding:8px;text-align:center;min-width:70px}
+th{background:#1a365d;color:white}
+tr:nth-child(even){background:#f8fafc}
+.lab{background:#fef3c7;font-weight:bold}
+.done{background:#dcfce7;font-weight:bold;color:#166534}
+.small{font-size:13px;color:#555}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
 </style>
 </head>
 <body>
+<header>
+<h1>2nd Year - 3rd Sem Study Planner</h1>
+<p>Sri Manakula Vinayagar Engineering College</p>
+<p>Department of Artificial Intelligence and Data Science | II / III / D | Batch 2025 - 2029</p>
+<p>Odd Semester | June - Oct 2026 - 2027 | Regulation R-2023</p>
+</header>
 
-<div class="card header">
-<h1>My Study Planner</h1>
-<p>Created by <b>Dhanya Shree</b></p>
-<p id="date"></p>
-<div class="countdown" id="countdown"></div>
-</div>
+<div class="container">
+<div class="small-badge"><span>3rd Sem Completed - You Did It!</span></div>
 
 <div class="card">
-<h2>Weekly Timetable</h2>
+<h2>End Semester Exam Timetable - Completed</h2>
 <table>
-<tr><th>Time</th><th>Monday - Friday</th><th>Saturday - Sunday</th></tr>
-<tr><td>07:00 AM</td><td>Wake Up + Revision</td><td>Wake Up + Revision</td></tr>
-<tr><td>09:00 AM</td><td>College / Classes</td><td>HTML / Coding Practice</td></tr>
-<tr><td>12:00 PM</td><td>College / Classes</td><td>GitHub Project Work</td></tr>
-<tr><td>02:00 PM</td><td>Notes Making</td><td>LinkedIn + Portfolio</td></tr>
-<tr><td>05:00 PM</td><td>Previous Year Questions</td><td>Mock Test</td></tr>
-<tr><td>08:00 PM</td><td>Revision + Next Day Plan</td><td>Weekly Revision</td></tr>
+<tr><th>Date</th><th>Subject Code</th><th>Subject Name</th><th>Status</th></tr>
+<tr><td>13-11-2026</td><td>U23MATC03</td><td>Probability and Statistics</td><td class="done">Completed</td></tr>
+<tr><td>18-11-2026</td><td>U23ADT305</td><td>Artificial Intelligence and Expert Systems</td><td class="done">Completed</td></tr>
+<tr><td>20-11-2026</td><td>U23ADT306</td><td>Basic Machine Learning Techniques</td><td class="done">Completed</td></tr>
+<tr><td>23-11-2026</td><td>U23ADT304</td><td>Software Engineering and Agile Software Development</td><td class="done">Completed</td></tr>
+<tr><td>25-11-2026</td><td>U23CSBC01</td><td>Design and Analysis of Algorithms</td><td class="done">Completed</td></tr>
+<tr><td>27-11-2026</td><td>U23HSTC01</td><td>Universal Human Values - II</td><td class="done">Completed</td></tr>
 </table>
 </div>
 
 <div class="card">
-<h2>Exam Dates</h2>
-<p>Add your exam details below:</p>
-<input type="text" id="examName" placeholder="Exam Name - Example: Maths">
-<input type="date" id="examDate">
-<button onclick="addExam()">Add Exam</button>
-<div id="examList"></div>
+<h2>Next - 4th Sem Coming Soon</h2>
+<p>4th Sem timetable vandha udane inga update pannidalam.</p>
 </div>
 
 <div class="card">
-<h2>Today's Tasks</h2>
-<input type="text" id="taskInput" placeholder="Enter your task...">
-<button onclick="addTask()">Add Task</button>
-<div id="taskList"></div>
+<h2>Class Timetable - 3rd Sem</h2>
+<p class="small">Hour 1: 09:00 - 09:50 | Hour 2: 09:50 - 10:40 | Hour 3: 10:55 - 11:45 | CC: 11:45 - 12:35 | Hour 5: 01:15 - 02:05 | Hour 6: 02:05 - 02:55 | Hour 7: 03:10 - 04:00 | Hour 8: 04:00 - 04:50</p>
+<table>
+<tr><th>Day</th><th>Hour 1</th><th>Hour 2</th><th>Hour 3</th><th>CC</th><th>Hour 5</th><th>Hour 6</th><th>Hour 7</th><th>Hour 8</th></tr>
+<tr><td><b>MON</b></td><td>BML</td><td>P&S</td><td>DAA</td><td>SE&AD</td><td>P&S</td><td>-</td><td colspan="2" class="lab">DAA LAB</td></tr>
+<tr><td><b>TUE</b></td><td>AI&ES</td><td colspan="2" class="lab">GP-I / BML LAB</td><td>DAA</td><td>AI&ES</td><td>BML</td><td>P&S</td></tr>
+<tr><td><b>WED</b></td><td>P&S</td><td>AI&ES</td><td>BML</td><td>BML</td><td colspan="2" class="lab">AI&ES / GP-I LAB</td><td>SE&AD</td></tr>
+<tr><td><b>THU</b></td><td>DAA</td><td>SE&AD</td><td>UHV-II</td><td>P&S</td><td>AI&ES</td><td>P&S</td><td>BML</td><td>UHV-II</td></tr>
+<tr><td><b>FRI</b></td><td>SE&AD</td><td colspan="2" class="lab">BML / AI&ES LAB</td><td>AI&ES</td><td>-</td><td colspan="2" class="lab">EM LAB</td></tr>
+<tr><td><b>SAT</b></td><td>DAA</td><td>CC</td><td>CC-III</td><td>CC-III</td><td>SEC-I</td><td>UHV-II</td><td>SE&AD</td><td>SEC-I</td></tr>
+</table>
 </div>
-
-<p class="footer">Made by Dhanya Shree | Study Planner Project</p>
-
-<script>
-document.getElementById("date").innerText = new Date().toDateString();
-
-let exams = [
-  {name: "Maths Exam", date: "2026-12-15"},
-  {name: "Computer Science Exam", date: "2026-12-20"},
-  {name: "English Exam", date: "2026-12-28"}
-];
-
-function showExams(){
-  let html = "";
-  exams.sort((a,b) => new Date(a.date) - new Date(b.date));
-  exams.forEach((e, i) => {
-    let diff = Math.ceil((new Date(e.date) - new Date()) / (1000*60*60*24));
-    let cls = diff <= 7 ? "exam urgent" : "exam";
-    html += `<div class="${cls}"><b>${e.name}</b><br>Date: ${e.date} - <b>${diff} Days Left</b><span class="delete" onclick="exams.splice(${i},1); showExams()" style="float:right;">Remove</span></div>`;
-  });
-  document.getElementById("examList").innerHTML = html;
-  if(exams.length > 0){
-    let next = exams[0];
-    let diff = Math.ceil((new Date(next.date) - new Date()) / (1000*60*60*24));
-    document.getElementById("countdown").innerText = "Next Exam: " + next.name + " - " + diff + " Days Left";
-  }
-}
-
-function addExam(){
-  let n = document.getElementById("examName").value;
-  let d = document.getElementById("examDate").value;
-  if(n && d){
-    exams.push({name: n, date: d});
-    showExams();
-    document.getElementById("examName").value = "";
-  } else {
-    alert("Please enter exam name and date");
-  }
-}
-showExams();
-
-let tasks = ["Complete GitHub Lab", "Revise Maths Unit 1", "Practice 1 Hour Coding"];
-function showTasks(){
-  let html = "";
-  tasks.forEach((t, i) => {
-    html += `<div class="task"><span onclick="this.style.textDecoration='line-through'">${t}</span><span class="delete" onclick="tasks.splice(${i},1); showTasks()">Remove</span></div>`;
-  });
-  document.getElementById("taskList").innerHTML = html;
-}
-function addTask(){
-  let v = document.getElementById("taskInput").value;
-  if(v){
-    tasks.push(v);
-    document.getElementById("taskInput").value = "";
-    showTasks();
-  }
-}
-showTasks();
-</script>
+</div>
+<footer>3rd Sem Completed | AI & DS | 2026 - 2027 | Next: 4th Sem</footer>
 </body>
 </html>
