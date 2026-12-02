@@ -1,1 +1,1 @@
-# Study-Planner
+Sem-Diaries
