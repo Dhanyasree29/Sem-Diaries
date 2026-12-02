@@ -7,11 +7,12 @@
 <style>
 body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;margin:0;padding:0;color:#222}
 header{background:linear-gradient(135deg,#1a365d,#2b6cb0);color:white;padding:30px 15px 25px;text-align:center;border-bottom-left-radius:25px;border-bottom-right-radius:25px;box-shadow:0 4px 20px rgba(0,0,0,0.15)}
-header h1{margin:0;font-size:30px;letter-spacing:0.5px}
+header h1{margin:0;font-size:30px}
 header .college{margin:8px 0 2px;font-size:14px;opacity:0.9}
 header .dept{font-size:13px;opacity:0.8;background:rgba(255,255,255,0.15);display:inline-block;padding:6px 14px;border-radius:20px;margin-top:8px}
 .container{max-width:1000px;margin:auto;padding:18px 15px}
 .card{background:white;border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.06);border:1px solid #eef2f7}
+.old-card{opacity:0.85}
 .small-badge{text-align:center;margin-bottom:18px}
 .small-badge span{background:#dcfce7;color:#166534;padding:7px 16px;border-radius:20px;font-size:13px;font-weight:700;border:1px solid #86efac}
 h2{color:#1a365d;margin-top:0;font-size:19px}
@@ -22,8 +23,18 @@ tr:nth-child(even){background:#f8fafc}
 .lab{background:#fef3c7;font-weight:bold}
 .done{background:#dcfce7;font-weight:bold;color:#166534}
 .small{font-size:13px;color:#555}
+.count-box{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.count-item{flex:1;min-width:140px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:16px;text-align:center}
+.count-item b{font-size:32px;color:#1a365d;display:block}
+.count-item span{font-size:13px;color:#555}
+.holiday{background:#fff7ed;border:1px solid #fed7aa}
+.holiday b{color:#9a3412}
+.exam{background:#f0fdf4;border:1px solid #bbf7d0}
+.exam b{color:#166534}
+.pill{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.pill-gov{background:#fee2e2;color:#991b1b}
+.pill-sat{background:#fef3c7;color:#92400e}
 .loading{text-align:center;color:#1a365d;font-weight:700;padding:12px;font-size:16px}
-.loading span{color:#2b6cb0}
 footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </style>
 </head>
@@ -35,10 +46,85 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </header>
 
 <div class="container">
-<div class="small-badge"><span>3rd Sem Completed - You Did It!</span></div>
+<div class="small-badge"><span>3rd Sem Completed - 4th Sem Started!</span></div>
+
+<!-- 1. 4TH SEM COUNTDOWN - MELA -->
+<div class="card">
+<h2>4th Sem - Dec 2026 to May 2027</h2>
+<p class="small" id="todayText"></p>
+<div class="count-box">
+<div class="count-item">
+<b id="reopenDays">--</b>
+<span>Days Left for College Reopen</span>
+<p class="small" style="margin:6px 0 0"><b>07 Dec 2026 - Monday</b></p>
+</div>
+<div class="count-item holiday">
+<b id="holidayDays">--</b>
+<span>Days Left for Next Holiday</span>
+<p class="small" id="holidayName" style="margin:6px 0 0"></p>
+</div>
+<div class="count-item exam">
+<b id="examDays">--</b>
+<span>Days Left for CAT 1</span>
+<p class="small" style="margin:6px 0 0"><b>18 Jan 2027</b></p>
+</div>
+</div>
+<p class="small" style="margin-top:12px">Last Working Day: <b>16 Apr 2027</b> | Total Working Days: <b>97 Days</b> | Study Holidays: <b>24 Apr - 02 May 2027</b></p>
+</div>
+
+<!-- 2. 4TH SEM ACADEMIC CALENDAR -->
+<div class="card">
+<h2>4th Sem Academic Calendar</h2>
+<table>
+<tr><th>Event</th><th>Date</th><th>Details</th></tr>
+<tr><td><b>Commencement of Classes</b></td><td>07-12-2026</td><td>Monday</td></tr>
+<tr><td>Phase 1</td><td>07-12-2026 to 13-01-2027</td><td>29 Working Days | 2 Units</td></tr>
+<tr><td>Phase 2 + CAT 1</td><td>18-01-2027 to 05-03-2027</td><td>38 Days | CAT 1: 18-25 Jan</td></tr>
+<tr><td>Phase 3 + CAT 2</td><td>08-03-2027 to 27-03-2027</td><td>15 Days | CAT 2: 08-16 Mar</td></tr>
+<tr><td>Phase 4 - Model Theory</td><td>29-03-2027 to 09-04-2027</td><td>Model Exam Theory: 29 Mar - 06 Apr</td></tr>
+<tr><td>Phase 5 - Model Practical</td><td>10-04-2027 to 16-04-2027</td><td>Model Practical: 10 - 16 Apr</td></tr>
+<tr><td><b>Last Working Day</b></td><td>16-04-2027</td><td>Friday</td></tr>
+<tr><td>Attendance Closing</td><td>06-04-2027</td><td>In Software</td></tr>
+<tr><td>ESE Practical (Tentative)</td><td>19-04-2027 to 23-04-2027</td><td>-</td></tr>
+<tr><td>Study Holidays</td><td>24-04-2027 to 02-05-2027</td><td>9 Days</td></tr>
+<tr><td><b>ESE Theory (Tentative)</b></td><td>03-05-2027 onwards</td><td>Monday</td></tr>
+</table>
+</div>
+
+<!-- 3. HOLIDAYS -->
+<div class="card">
+<h2>Holidays - 4th Sem</h2>
+<table>
+<tr><th>Date</th><th>Holiday</th><th>Type</th></tr>
+<tr><td>05-12-2026</td><td>Saturday Holiday</td><td><span class="pill pill-sat">Saturday</span></td></tr>
+<tr><td>19-12-2026</td><td>Saturday Holiday</td><td><span class="pill pill-sat">Saturday</span></td></tr>
+<tr><td>25-12-2026</td><td>Christmas</td><td><span class="pill pill-gov">Govt</span></td></tr>
+<tr><td>01-01-2027</td><td>New Year</td><td><span class="pill pill-gov">Govt</span></td></tr>
+<tr><td>02-01-2027</td><td>Saturday Holiday</td><td><span class="pill pill-sat">Saturday</span></td></tr>
+<tr><td>14-01-2027</td><td>Bhogi</td><td><span class="pill pill-gov">Govt</span></td></tr>
+<tr><td>15-01-2027</td><td>Pongal</td><td><span class="pill pill-gov">Govt</span></td></tr>
+<tr><td>16-01-2027</td><td>Thiruvalluvar Day</td><td><span class="pill pill-gov">Govt</span></td></tr>
+<tr><td>17-01-2027</td><td>Uzhavar Thirunal</td><td><span class="pill pill-gov">Govt</span></td></tr>
+<tr><td>26-01-2027</td><td>Republic Day</td><td><span class="pill pill-gov">Govt</span></td></tr>
+<tr><td>06-02-2027</td><td>Saturday Holiday</td><td><span class="pill pill-sat">Saturday</span></td></tr>
+<tr><td>20-02-2027</td><td>Saturday Holiday</td><td><span class="pill pill-sat">Saturday</span></td></tr>
+<tr><td>06-03-2027</td><td>Saturday Holiday</td><td><span class="pill pill-sat">Saturday</span></td></tr>
+<tr><td>10-03-2027</td><td>Ramzan*</td><td><span class="pill pill-gov">Govt</span></td></tr>
+<tr><td>20-03-2027</td><td>Saturday Holiday</td><td><span class="pill pill-sat">Saturday</span></td></tr>
+<tr><td>03-04-2027</td><td>Saturday Holiday</td><td><span class="pill pill-sat">Saturday</span></td></tr>
+<tr><td>14-04-2027</td><td>Tamil New Year</td><td><span class="pill pill-gov">Govt</span></td></tr>
+<tr><td>17-04-2027</td><td>Saturday Holiday</td><td><span class="pill pill-sat">Saturday</span></td></tr>
+</table>
+<p class="small">* Ramzan - Subject to change depending on appearance of Moon.</p>
+</div>
 
 <div class="card">
-<h2>Class Timetable - 3rd Sem</h2>
+<div class="loading">4th Sem Timetable Loading... <span>...</span></div>
+</div>
+
+<!-- 4. 3RD SEM - KEEZHA / OLD -->
+<div class="card old-card">
+<h2>Class Timetable - 3rd Sem (Old)</h2>
 <p class="small">Hour 1: 09:00 - 09:50 | Hour 2: 09:50 - 10:40 | Hour 3: 10:55 - 11:45 | CC: 11:45 - 12:35 | Hour 5: 01:15 - 02:05 | Hour 6: 02:05 - 02:55 | Hour 7: 03:10 - 04:00 | Hour 8: 04:00 - 04:50</p>
 <table>
 <tr><th>Day</th><th>Hour 1</th><th>Hour 2</th><th>Hour 3</th><th>CC</th><th>Hour 5</th><th>Hour 6</th><th>Hour 7</th><th>Hour 8</th></tr>
@@ -51,8 +137,8 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </table>
 </div>
 
-<div class="card">
-<h2>End Semester Exam Timetable - Completed</h2>
+<div class="card old-card">
+<h2>End Semester Exam Timetable - 3rd Sem (Completed)</h2>
 <table>
 <tr><th>Date</th><th>Subject Code</th><th>Subject Name</th><th>Status</th></tr>
 <tr><td>13-11-2026</td><td>U23MATC03</td><td>Probability and Statistics</td><td class="done">Completed</td></tr>
@@ -64,11 +150,31 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </table>
 </div>
 
-<div class="card">
-<div class="loading">4th Sem Loading... <span>...</span></div>
-</div>
-
 </div>
 <footer>AI & DS | 2026 - 2027 | Next: 4th Sem</footer>
+
+<script>
+const today = new Date(); today.setHours(0,0,0,0);
+document.getElementById("todayText").innerText = "Today: " + today.toDateString();
+function daysLeft(d){ return Math.ceil((d - today) / (1000*60*60*24)); }
+const reopenDate = new Date("2026-12-07");
+let r = daysLeft(reopenDate);
+document.getElementById("reopenDays").innerText = r > 0 ? r : (r==0 ? "Today!" : "Started!");
+const holidays = [
+  { date: new Date("2026-12-05"), name: "Saturday Holiday - Dec 5" },
+  { date: new Date("2026-12-19"), name: "Saturday Holiday - Dec 19" },
+  { date: new Date("2026-12-25"), name: "Christmas - Dec 25" },
+  { date: new Date("2027-01-01"), name: "New Year - Jan 1" },
+  { date: new Date("2027-01-14"), name: "Bhogi - Jan 14" },
+  { date: new Date("2027-01-15"), name: "Pongal - Jan 15" }
+];
+let next = holidays.find(h => daysLeft(h.date) >= 0);
+if(next){
+  document.getElementById("holidayDays").innerText = daysLeft(next.date);
+  document.getElementById("holidayName").innerText = next.name;
+}
+let cat1 = daysLeft(new Date("2027-01-18"));
+document.getElementById("examDays").innerText = cat1;
+</script>
 </body>
 </html>
