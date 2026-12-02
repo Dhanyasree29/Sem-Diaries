@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Study Planner - Dhanya Shree</title>
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+.card{
+  background: white;
+  max-width: 620px;
+  margin: 15px auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  text-align: left;
+}
+h1{ color: #1a237e; text-align: center; }
+h2{ color: #283593; border-bottom: 2px solid #e8eaf6; padding-bottom: 8px; }
+.header{ text-align: center; }
+.header p{ color: #555; }
+.countdown{
+  background: #ffebee;
+  color: #c62828;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+}
+button{
+  background: #283593;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+button:hover{ background: #1a237e; }
+input{
+  padding: 10px;
+  width: 58%;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  margin: 5px 2px;
+  font-size: 14px;
+}
+input[type="date"]{ width: 32%; }
+table{ width: 100%; border-collapse: collapse; margin-top: 10px; }
+td, th{ padding: 12px; border-bottom: 1px solid #eee; text-align: left; font-size: 14px; }
+th{ background: #e8eaf6; }
+.exam{
+  background: #fff8e1;
+  border-left: 5px solid #ff9800;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+}
+.exam.urgent{
+  background: #ffebee;
+  border-left-color: #e53935;
+}
+.task{
+  background: #f5f5f5;
+  padding: 11px;
+  margin: 8px 0;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+.delete{ cursor: pointer; color: #999; }
+.footer{ color: #666; font-size: 13px; text-align: center; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<div class="card header">
+<h1>My Study Planner</h1>
+<p>Created by <b>Dhanya Shree</b></p>
+<p id="date"></p>
+<div class="countdown" id="countdown"></div>
+</div>
+
+<div class="card">
+<h2>Weekly Timetable</h2>
+<table>
+<tr><th>Time</th><th>Monday - Friday</th><th>Saturday - Sunday</th></tr>
+<tr><td>07:00 AM</td><td>Wake Up + Revision</td><td>Wake Up + Revision</td></tr>
+<tr><td>09:00 AM</td><td>College / Classes</td><td>HTML / Coding Practice</td></tr>
+<tr><td>12:00 PM</td><td>College / Classes</td><td>GitHub Project Work</td></tr>
+<tr><td>02:00 PM</td><td>Notes Making</td><td>LinkedIn + Portfolio</td></tr>
+<tr><td>05:00 PM</td><td>Previous Year Questions</td><td>Mock Test</td></tr>
+<tr><td>08:00 PM</td><td>Revision + Next Day Plan</td><td>Weekly Revision</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Exam Dates</h2>
+<p>Add your exam details below:</p>
+<input type="text" id="examName" placeholder="Exam Name - Example: Maths">
+<input type="date" id="examDate">
+<button onclick="addExam()">Add Exam</button>
+<div id="examList"></div>
+</div>
+
+<div class="card">
+<h2>Today's Tasks</h2>
+<input type="text" id="taskInput" placeholder="Enter your task...">
+<button onclick="addTask()">Add Task</button>
+<div id="taskList"></div>
+</div>
+
+<p class="footer">Made by Dhanya Shree | Study Planner Project</p>
+
+<script>
+document.getElementById("date").innerText = new Date().toDateString();
+
+let exams = [
+  {name: "Maths Exam", date: "2026-12-15"},
+  {name: "Computer Science Exam", date: "2026-12-20"},
+  {name: "English Exam", date: "2026-12-28"}
+];
+
+function showExams(){
+  let html = "";
+  exams.sort((a,b) => new Date(a.date) - new Date(b.date));
+  exams.forEach((e, i) => {
+    let diff = Math.ceil((new Date(e.date) - new Date()) / (1000*60*60*24));
+    let cls = diff <= 7 ? "exam urgent" : "exam";
+    html += `<div class="${cls}"><b>${e.name}</b><br>Date: ${e.date} - <b>${diff} Days Left</b><span class="delete" onclick="exams.splice(${i},1); showExams()" style="float:right;">Remove</span></div>`;
+  });
+  document.getElementById("examList").innerHTML = html;
+  if(exams.length > 0){
+    let next = exams[0];
+    let diff = Math.ceil((new Date(next.date) - new Date()) / (1000*60*60*24));
+    document.getElementById("countdown").innerText = "Next Exam: " + next.name + " - " + diff + " Days Left";
+  }
+}
+
+function addExam(){
+  let n = document.getElementById("examName").value;
+  let d = document.getElementById("examDate").value;
+  if(n && d){
+    exams.push({name: n, date: d});
+    showExams();
+    document.getElementById("examName").value = "";
+  } else {
+    alert("Please enter exam name and date");
+  }
+}
+showExams();
+
+let tasks = ["Complete GitHub Lab", "Revise Maths Unit 1", "Practice 1 Hour Coding"];
+function showTasks(){
+  let html = "";
+  tasks.forEach((t, i) => {
+    html += `<div class="task"><span onclick="this.style.textDecoration='line-through'">${t}</span><span class="delete" onclick="tasks.splice(${i},1); showTasks()">Remove</span></div>`;
+  });
+  document.getElementById("taskList").innerHTML = html;
+}
+function addTask(){
+  let v = document.getElementById("taskInput").value;
+  if(v){
+    tasks.push(v);
+    document.getElementById("taskInput").value = "";
+    showTasks();
+  }
+}
+showTasks();
+</script>
+</body>
+</html>
