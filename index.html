@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Study Planner - AI & DS</title>
+<title>Sem Diaries - AI & DS</title>
 <style>
 body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;margin:0;padding:0;color:#222}
 header{background:linear-gradient(135deg,#1a365d,#2b6cb0);color:white;padding:30px 15px 25px;text-align:center;border-bottom-left-radius:25px;border-bottom-right-radius:25px;box-shadow:0 4px 20px rgba(0,0,0,0.15)}
@@ -38,9 +38,9 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </head>
 <body>
 <header>
-<h1>Study Planner</h1>
+<h1>Sem Diaries ✨</h1>
 <p class="college">Sri Manakula Vinayagar Engineering College</p>
-<p class="dept">AI & DS &nbsp;|&nbsp; II / III / D &nbsp;|&nbsp; Batch 2025 - 2029</p>
+<p class="dept">AI & DS &nbsp;|&nbsp; II / IV / D &nbsp;|&nbsp; Batch 2025 - 2029</p>
 </header>
 
 <div class="container">
@@ -153,8 +153,6 @@ document.getElementById("todayText").innerText = "Today: " + today.toDateString(
 function daysLeft(y,m,d){
   const target = new Date(y, m, d);
   const diff = Math.round((target - today) / (1000*60*60*24));
-  // Dec 2 -> Dec 7 = 5 diff, but full days left = 4 (Dec 3,4,5,6)
-  // So we subtract 1, Dec 7 itself is not counted
   if(diff <= 0) return diff === 0 ? "Today!" : "Started!";
   if(diff === 1) return "Tomorrow!";
   return diff - 1;
