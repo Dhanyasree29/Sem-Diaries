@@ -27,8 +27,6 @@ tr:nth-child(even){background:#f8fafc}
 .count-item{flex:1;min-width:140px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:16px;text-align:center}
 .count-item b{font-size:32px;color:#1a365d;display:block}
 .count-item span{font-size:13px;color:#555}
-.holiday{background:#fff7ed;border:1px solid #fed7aa}
-.holiday b{color:#9a3412}
 .exam{background:#f0fdf4;border:1px solid #bbf7d0}
 .exam b{color:#166534}
 .pill{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700}
@@ -48,7 +46,6 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 <div class="container">
 <div class="small-badge"><span>3rd Sem Completed - 4th Sem Started!</span></div>
 
-<!-- 1. 4TH SEM COUNTDOWN - MELA -->
 <div class="card">
 <h2>4th Sem - Dec 2026 to May 2027</h2>
 <p class="small" id="todayText"></p>
@@ -58,10 +55,10 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 <span>Days Left for College Reopen</span>
 <p class="small" style="margin:6px 0 0"><b>07 Dec 2026 - Monday</b></p>
 </div>
-<div class="count-item holiday">
-<b id="holidayDays">--</b>
-<span>Days Left for Next Holiday</span>
-<p class="small" id="holidayName" style="margin:6px 0 0"></p>
+<div class="count-item exam">
+<b id="eseDays">--</b>
+<span>Days Left for ESE Theory</span>
+<p class="small" style="margin:6px 0 0"><b>03 May 2027 - Sem End</b></p>
 </div>
 <div class="count-item exam">
 <b id="examDays">--</b>
@@ -72,7 +69,6 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 <p class="small" style="margin-top:12px">Last Working Day: <b>16 Apr 2027</b> | Total Working Days: <b>97 Days</b> | Study Holidays: <b>24 Apr - 02 May 2027</b></p>
 </div>
 
-<!-- 2. 4TH SEM ACADEMIC CALENDAR -->
 <div class="card">
 <h2>4th Sem Academic Calendar</h2>
 <table>
@@ -91,7 +87,6 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </table>
 </div>
 
-<!-- 3. HOLIDAYS -->
 <div class="card">
 <h2>Holidays - 4th Sem</h2>
 <table>
@@ -122,7 +117,6 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 <div class="loading">4th Sem Timetable Loading... <span>...</span></div>
 </div>
 
-<!-- 4. 3RD SEM - KEEZHA / OLD -->
 <div class="card old-card">
 <h2>Class Timetable - 3rd Sem (Old)</h2>
 <p class="small">Hour 1: 09:00 - 09:50 | Hour 2: 09:50 - 10:40 | Hour 3: 10:55 - 11:45 | CC: 11:45 - 12:35 | Hour 5: 01:15 - 02:05 | Hour 6: 02:05 - 02:55 | Hour 7: 03:10 - 04:00 | Hour 8: 04:00 - 04:50</p>
@@ -156,25 +150,18 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 <script>
 const today = new Date(); today.setHours(0,0,0,0);
 document.getElementById("todayText").innerText = "Today: " + today.toDateString();
-function daysLeft(d){ return Math.ceil((d - today) / (1000*60*60*24)); }
-const reopenDate = new Date("2026-12-07");
-let r = daysLeft(reopenDate);
-document.getElementById("reopenDays").innerText = r > 0 ? r : (r==0 ? "Today!" : "Started!");
-const holidays = [
-  { date: new Date("2026-12-05"), name: "Saturday Holiday - Dec 5" },
-  { date: new Date("2026-12-19"), name: "Saturday Holiday - Dec 19" },
-  { date: new Date("2026-12-25"), name: "Christmas - Dec 25" },
-  { date: new Date("2027-01-01"), name: "New Year - Jan 1" },
-  { date: new Date("2027-01-14"), name: "Bhogi - Jan 14" },
-  { date: new Date("2027-01-15"), name: "Pongal - Jan 15" }
-];
-let next = holidays.find(h => daysLeft(h.date) >= 0);
-if(next){
-  document.getElementById("holidayDays").innerText = daysLeft(next.date);
-  document.getElementById("holidayName").innerText = next.name;
+function daysLeft(y,m,d){
+  const target = new Date(y, m, d);
+  const diff = Math.round((target - today) / (1000*60*60*24));
+  // Dec 2 -> Dec 7 = 5 diff, but full days left = 4 (Dec 3,4,5,6)
+  // So we subtract 1, Dec 7 itself is not counted
+  if(diff <= 0) return diff === 0 ? "Today!" : "Started!";
+  if(diff === 1) return "Tomorrow!";
+  return diff - 1;
 }
-let cat1 = daysLeft(new Date("2027-01-18"));
-document.getElementById("examDays").innerText = cat1;
+document.getElementById("reopenDays").innerText = daysLeft(2026,11,7);
+document.getElementById("eseDays").innerText = daysLeft(2027,4,3);
+document.getElementById("examDays").innerText = daysLeft(2027,0,18);
 </script>
 </body>
 </html>
